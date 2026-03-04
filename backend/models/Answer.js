@@ -9,7 +9,12 @@ const answerSchema = new mongoose.Schema({
   author: {
     type: mongoose.Schema.Types.ObjectId,
     ref: 'User',
-    required: true
+    default: null
+  },
+  guestName: {
+    type: String,
+    default: 'Guest',
+    maxlength: 50
   },
   question: {
     type: mongoose.Schema.Types.ObjectId,

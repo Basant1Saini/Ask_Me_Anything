@@ -1,11 +1,9 @@
 import axios from 'axios'
 
 const createAnswer = async (questionId, answerData, token) => {
-  const config = {
-    headers: {
-      Authorization: `Bearer ${token}`
-    }
-  }
+  const config = token
+    ? { headers: { Authorization: `Bearer ${token}` } }
+    : {}
   
   const response = await axios.post(`/api/questions/${questionId}/answers`, answerData, config)
   return response.data

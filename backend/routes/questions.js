@@ -9,6 +9,7 @@ const {
 } = require('../controllers/questionController');
 const { createAnswer } = require('../controllers/answerController');
 const auth = require('../middleware/auth');
+const optionalAuth = require('../middleware/optionalAuth');
 
 const router = express.Router();
 
@@ -41,11 +42,11 @@ const answerValidation = [
 // Routes
 router.get('/', getQuestions);
 router.get('/:id', getQuestion);
-router.post('/', auth, questionValidation, createQuestion);
+router.post('/', optionalAuth, questionValidation, createQuestion);
 router.put('/:id', auth, questionValidation, updateQuestion);
 router.delete('/:id', auth, deleteQuestion);
 
 // Answer routes
-router.post('/:questionId/answers', auth, answerValidation, createAnswer);
+router.post('/:questionId/answers', optionalAuth, answerValidation, createAnswer);
 
 module.exports = router;

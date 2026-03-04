@@ -1,5 +1,5 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit'
-import questionService from '../services/questionService'
+import questionService from '../../services/questionService'
 
 const initialState = {
   questions: [],
@@ -46,6 +46,20 @@ export const createQuestion = createAsyncThunk(
   }
 )
 
+export const deleteQuestion = createAsyncThunk(
+  'questions/delete',
+  async (id, thunkAPI) => {
+    try {
+      const token = thunkAPI.getState().auth.token
+      await questionService.deleteQuestion(id, token)
+      return id
+    } catch (error) {
+      const message = error.response?.data?.message || error.message
+      return thunkAPI.rejectWithValue(message)
+    }
+  }
+)
+
 export const questionSlice = createSlice({
   name: 'questions',
   initialState,
@@ -75,6 +89,10 @@ export const questionSlice = createSlice({
       })
       .addCase(createQuestion.fulfilled, (state, action) => {
         state.questions.unshift(action.payload.question)
+      })
+      .addCase(deleteQuestion.fulfilled, (state, action) => {
+        state.questions = state.questions.filter(q => q._id !== action.payload)
+        state.question = null
       })
   }
 })

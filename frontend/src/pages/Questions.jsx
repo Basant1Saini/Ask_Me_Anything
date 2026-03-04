@@ -3,7 +3,9 @@ import { useSelector, useDispatch } from 'react-redux'
 import { Link } from 'react-router-dom'
 import { getQuestions } from '../redux/slices/questionSlice'
 import { FiSearch, FiFilter } from 'react-icons/fi'
-import moment from 'moment'
+import dayjs from 'dayjs'
+import relativeTime from 'dayjs/plugin/relativeTime'
+dayjs.extend(relativeTime)
 
 const Questions = () => {
   const dispatch = useDispatch()
@@ -84,7 +86,7 @@ const Questions = () => {
                       <span>{question.views} views</span>
                     </div>
                     <div className="text-sm text-gray-500">
-                      Asked by {question.author?.username} • {moment(question.createdAt).fromNow()}
+                      Asked by {question.author?.username || question.guestName || 'Guest'} • {dayjs(question.createdAt).fromNow()}
                     </div>
                   </div>
                 </div>

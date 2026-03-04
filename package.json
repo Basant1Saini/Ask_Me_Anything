@@ -23,17 +23,17 @@
     "javascript",
     "redux"
   ],
-  "author": "Your Name",
+  "author": "Basant Saini",
   "license": "MIT",
   "devDependencies": {
-    "concurrently": "^7.6.0"
+    "concurrently": "^9.2.1"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/yourusername/Ask_Me_Anything.git"
+    "url": "https://github.com/Basant1Saini/Ask_Me_Anything.git"
   },
   "bugs": {
-    "url": "https://github.com/yourusername/Ask_Me_Anything/issues"
+    "url": "https://github.com/Basant1Saini/Ask_Me_Anything/issues"
   },
-  "homepage": "https://github.com/yourusername/Ask_Me_Anything#readme"
+  "homepage": "https://github.com/Basant1Saini/Ask_Me_Anything#readme"
 }

@@ -1,6 +1,8 @@
 import { useSelector } from 'react-redux'
 import { FiUser, FiMessageCircle, FiHelpCircle } from 'react-icons/fi'
-import moment from 'moment'
+import dayjs from 'dayjs'
+import relativeTime from 'dayjs/plugin/relativeTime'
+dayjs.extend(relativeTime)
 
 const Profile = () => {
   const { user } = useSelector((state) => state.auth)
@@ -24,7 +26,7 @@ const Profile = () => {
             <h1 className="text-3xl font-bold text-gray-900">{user.username}</h1>
             <p className="text-gray-600">{user.email}</p>
             <p className="text-sm text-gray-500">
-              Member since {moment(user.createdAt).format('MMMM YYYY')}
+              Member since {dayjs(user.createdAt).format('MMMM YYYY')}
             </p>
           </div>
         </div>
@@ -69,7 +71,7 @@ const Profile = () => {
               <div key={question._id} className="border-l-4 border-primary-200 pl-4">
                 <h3 className="font-medium text-gray-900">{question.title}</h3>
                 <p className="text-sm text-gray-500">
-                  Asked {moment(question.createdAt).fromNow()}
+                  Asked {dayjs(question.createdAt).fromNow()}
                 </p>
               </div>
             ))}

@@ -5,7 +5,7 @@ const User = require('../models/User');
 
 // @desc    Create answer
 // @route   POST /api/questions/:questionId/answers
-// @access  Private
+// @access  Public (guests allowed — optionalAuth)
 const createAnswer = async (req, res) => {
   try {
     const errors = validationResult(req);
@@ -17,7 +17,7 @@ const createAnswer = async (req, res) => {
       });
     }
 
-    const { content } = req.body;
+    const { content, guestName } = req.body;
     const { questionId } = req.params;
 
     // Check if question exists
@@ -29,21 +29,30 @@ const createAnswer = async (req, res) => {
       });
     }
 
-    const answer = await Answer.create({
+    const answerData = {
       content,
-      author: req.user.id,
       question: questionId
-    });
+    };
+
+    if (req.user) {
+      answerData.author = req.user.id;
+    } else {
+      answerData.guestName = guestName || 'Guest';
+    }
+
+    const answer = await Answer.create(answerData);
 
     // Add answer to question's answers array
     await Question.findByIdAndUpdate(questionId, {
       $push: { answers: answer._id }
     });
 
-    // Add answer to user's answersGiven array
-    await User.findByIdAndUpdate(req.user.id, {
-      $push: { answersGiven: answer._id }
-    });
+    // Add answer to user's answersGiven array (only for logged-in users)
+    if (req.user) {
+      await User.findByIdAndUpdate(req.user.id, {
+        $push: { answersGiven: answer._id }
+      });
+    }
 
     const populatedAnswer = await Answer.findById(answer._id)
       .populate('author', 'username avatar reputation');

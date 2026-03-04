@@ -77,11 +77,16 @@ const Home = () => {
             Ready to Get Started?
           </h2>
           <p className="text-lg text-gray-600 mb-8">
-            Join thousands of users who are already part of our community
+            No account needed — ask questions and get answers right away, or sign up for the full experience.
           </p>
-          <Link to="/register" className="btn-primary text-lg px-8 py-3">
-            Sign Up Now
-          </Link>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Link to="/ask" className="btn-primary text-lg px-8 py-3">
+              Ask a Question
+            </Link>
+            <Link to="/register" className="border-2 border-primary-600 text-primary-600 hover:bg-primary-50 px-8 py-3 rounded-lg font-semibold transition-colors text-lg">
+              Sign Up
+            </Link>
+          </div>
         </div>
       </section>
     </div>

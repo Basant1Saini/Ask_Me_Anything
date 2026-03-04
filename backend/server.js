@@ -10,9 +10,14 @@ const authRoutes = require('./routes/auth');
 const questionRoutes = require('./routes/questions');
 const answerRoutes = require('./routes/answers');
 const userRoutes = require('./routes/users');
+const aiRoutes = require('./routes/ai');
+const providerRoutes = require('./routes/providers');
 
 // Import middleware
 const errorHandler = require('./middleware/errorHandler');
+
+// Import cron service
+const { startCronJobs } = require('./services/cronService');
 
 const app = express();
 
@@ -44,6 +49,8 @@ app.use('/api/auth', authRoutes);
 app.use('/api/questions', questionRoutes);
 app.use('/api/answers', answerRoutes);
 app.use('/api/users', userRoutes);
+app.use('/api/ai', aiRoutes);
+app.use('/api/providers', providerRoutes);
 
 // Health check endpoint
 app.get('/api/health', (req, res) => {
@@ -58,7 +65,7 @@ app.get('/api/health', (req, res) => {
 app.use(errorHandler);
 
 // Handle 404 routes
-app.use('*', (req, res) => {
+app.use((req, res) => {
   res.status(404).json({
     success: false,
     message: 'Route not found'
@@ -69,4 +76,7 @@ const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
+
+  // Start cron jobs for auto-updating news
+  startCronJobs();
 });

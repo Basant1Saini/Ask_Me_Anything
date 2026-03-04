@@ -1,13 +1,15 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
-import { useDispatch } from 'react-redux'
+import { useNavigate, Link } from 'react-router-dom'
+import { useDispatch, useSelector } from 'react-redux'
 import { useForm } from 'react-hook-form'
 import toast from 'react-hot-toast'
 import { createQuestion } from '../redux/slices/questionSlice'
+import { FiInfo } from 'react-icons/fi'
 
 const AskQuestion = () => {
   const navigate = useNavigate()
   const dispatch = useDispatch()
+  const { user } = useSelector((state) => state.auth)
   const [isSubmitting, setIsSubmitting] = useState(false)
 
   const {
@@ -45,6 +47,17 @@ const AskQuestion = () => {
           Get help from our community by asking a clear, detailed question.
         </p>
       </div>
+
+      {!user && (
+        <div className="mb-6 flex items-start space-x-3 bg-blue-50 border border-blue-200 rounded-lg p-4">
+          <FiInfo className="w-5 h-5 text-blue-600 mt-0.5 flex-shrink-0" />
+          <div className="text-sm text-blue-800">
+            You're posting as a <strong>Guest</strong>. Guest posts cannot be edited or deleted later.
+            {' '}<Link to="/login" className="underline font-medium">Login</Link> or{' '}
+            <Link to="/register" className="underline font-medium">Sign up</Link> to manage your posts.
+          </div>
+        </div>
+      )}
 
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
         <div className="card">
@@ -131,6 +144,24 @@ const AskQuestion = () => {
                 Add up to 5 tags to help others find your question
               </p>
             </div>
+
+            {!user && (
+              <div>
+                <label htmlFor="guestName" className="block text-sm font-medium text-gray-700 mb-2">
+                  Your Name (Optional)
+                </label>
+                <input
+                  {...register('guestName')}
+                  type="text"
+                  className="input-field"
+                  placeholder="Guest"
+                  maxLength={50}
+                />
+                <p className="mt-1 text-sm text-gray-500">
+                  Leave blank to post as "Guest"
+                </p>
+              </div>
+            )}
           </div>
         </div>
 

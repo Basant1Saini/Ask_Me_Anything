@@ -16,7 +16,12 @@ const questionSchema = new mongoose.Schema({
   author: {
     type: mongoose.Schema.Types.ObjectId,
     ref: 'User',
-    required: true
+    default: null
+  },
+  guestName: {
+    type: String,
+    default: 'Guest',
+    maxlength: 50
   },
   category: {
     type: String,

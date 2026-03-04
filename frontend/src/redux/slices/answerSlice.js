@@ -1,5 +1,5 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit'
-import answerService from '../services/answerService'
+import answerService from '../../services/answerService'
 
 const initialState = {
   answers: [],
@@ -10,10 +10,12 @@ const initialState = {
 
 export const createAnswer = createAsyncThunk(
   'answers/create',
-  async ({ questionId, content }, thunkAPI) => {
+  async ({ questionId, content, guestName }, thunkAPI) => {
     try {
       const token = thunkAPI.getState().auth.token
-      return await answerService.createAnswer(questionId, { content }, token)
+      const answerData = { content }
+      if (guestName) answerData.guestName = guestName
+      return await answerService.createAnswer(questionId, answerData, token)
     } catch (error) {
       const message = error.response?.data?.message || error.message
       return thunkAPI.rejectWithValue(message)
@@ -27,6 +29,20 @@ export const voteAnswer = createAsyncThunk(
     try {
       const token = thunkAPI.getState().auth.token
       return await answerService.voteAnswer(answerId, { type }, token)
+    } catch (error) {
+      const message = error.response?.data?.message || error.message
+      return thunkAPI.rejectWithValue(message)
+    }
+  }
+)
+
+export const deleteAnswer = createAsyncThunk(
+  'answers/delete',
+  async (id, thunkAPI) => {
+    try {
+      const token = thunkAPI.getState().auth.token
+      await answerService.deleteAnswer(id, token)
+      return id
     } catch (error) {
       const message = error.response?.data?.message || error.message
       return thunkAPI.rejectWithValue(message)

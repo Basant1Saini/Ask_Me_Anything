@@ -10,6 +10,7 @@ import AskQuestion from './pages/AskQuestion'
 import Login from './pages/Login'
 import Register from './pages/Register'
 import Profile from './pages/Profile'
+import Settings from './pages/Settings'
 import NotFound from './pages/NotFound'
 import ProtectedRoute from './components/ProtectedRoute'
 import { loadUser } from './redux/slices/authSlice'
@@ -32,19 +33,20 @@ function App() {
           <Route path="/questions/:id" element={<QuestionDetail />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
-          <Route 
-            path="/ask" 
-            element={
-              <ProtectedRoute>
-                <AskQuestion />
-              </ProtectedRoute>
-            } 
-          />
+          <Route path="/ask" element={<AskQuestion />} />
           <Route 
             path="/profile" 
             element={
               <ProtectedRoute>
                 <Profile />
+              </ProtectedRoute>
+            } 
+          />
+          <Route 
+            path="/settings" 
+            element={
+              <ProtectedRoute>
+                <Settings />
               </ProtectedRoute>
             } 
           />

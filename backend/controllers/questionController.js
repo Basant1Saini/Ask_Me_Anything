@@ -103,7 +103,7 @@ const getQuestion = async (req, res) => {
 
 // @desc    Create question
 // @route   POST /api/questions
-// @access  Private
+// @access  Public (guests allowed — optionalAuth)
 const createQuestion = async (req, res) => {
   try {
     const errors = validationResult(req);
@@ -115,20 +115,31 @@ const createQuestion = async (req, res) => {
       });
     }
 
-    const { title, content, category, tags } = req.body;
+    const { title, content, category, tags, guestName } = req.body;
 
-    const question = await Question.create({
+    const questionData = {
       title,
       content,
       category,
-      tags: tags || [],
-      author: req.user.id
-    });
+      tags: tags || []
+    };
 
-    // Add question to user's questionsAsked array
-    await User.findByIdAndUpdate(req.user.id, {
-      $push: { questionsAsked: question._id }
-    });
+    if (req.user) {
+      // Logged-in user
+      questionData.author = req.user.id;
+    } else {
+      // Guest user
+      questionData.guestName = guestName || 'Guest';
+    }
+
+    const question = await Question.create(questionData);
+
+    // Add question to user's questionsAsked array (only for logged-in users)
+    if (req.user) {
+      await User.findByIdAndUpdate(req.user.id, {
+        $push: { questionsAsked: question._id }
+      });
+    }
 
     const populatedQuestion = await Question.findById(question._id)
       .populate('author', 'username avatar reputation');

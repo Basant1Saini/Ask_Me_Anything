@@ -1,214 +1,310 @@
-# Ask_Me_Anything
+# Ask Me Anything — AI-Powered Q&A Platform
 
-A comprehensive full-stack Q&A platform built as a capstone project demonstrating modern web development technologies and best practices. This application allows users to ask questions, provide answers, and engage in meaningful discussions within a secure and interactive environment.
+An AI-powered question-answering platform where users can ask anything and get intelligent answers generated using **free AI and knowledge APIs**. The platform automatically stays current by pulling real-world events through free news feeds, so answers are always up to date.
 
-## 📋 Table of Contents
-- [Tech Stack](#-tech-stack-full-stack-course-technologies)
-- [Features](#-features-capstone-project-implementation)
-- [Installation](#-installation)
-- [Usage](#-usage)
-- [API Endpoints](#-api-endpoints)
-- [Project Structure](#-project-structure)
-- [Contributing](#-contributing)
-- [License](#-license)
+## Table of Contents
+- [Vision](#vision)
+- [Free API Paths](#free-api-paths-for-answering-questions)
+- [Tech Stack](#tech-stack)
+- [Features](#features)
+- [Installation](#installation)
+- [Usage](#usage)
+- [API Endpoints](#api-endpoints)
+- [Project Structure](#project-structure)
+- [Roadmap](#roadmap)
+- [Contributing](#contributing)
+- [License](#license)
 
-## 🚀 Tech Stack (Full Stack Course Technologies)
+## Vision
 
-### Frontend Technologies
-- **HTML & CSS**: Semantic HTML5 structure with modern CSS3 features including Flexbox, Grid, and responsive design principles for cross-device compatibility
-- **Tailwind CSS**: Utility-first CSS framework enabling rapid UI development with consistent design systems, custom components, and responsive layouts
-- **JavaScript (ES6+)**: Modern JavaScript features including arrow functions, destructuring, async/await, modules, and DOM manipulation for dynamic user interactions
-- **React**: Component-based frontend library with hooks, context API, and virtual DOM for building scalable and maintainable user interfaces
-- **Redux**: Predictable state management using Redux Toolkit for global application state, async actions, and complex data flow management
+Build an AI tool that can **answer any question for free** by chaining together multiple free APIs and open-source models. The platform:
 
-### Backend Technologies
-- **Node.js**: Server-side JavaScript runtime environment for building scalable network applications with non-blocking I/O operations
-- **Express.js**: Minimal and flexible web application framework providing robust features for web and mobile applications, including middleware and routing
-- **MongoDB**: NoSQL document database for flexible data storage with high performance and horizontal scalability
-- **Mongoose**: Elegant MongoDB object modeling for Node.js providing schema validation, middleware, and query building
+1. Accepts any user question through a clean web UI
+2. Routes the question to the best free AI/knowledge source
+3. Enriches answers with real-time data from free news and event APIs
+4. Auto-updates its knowledge base as real-world events happen
+5. Lets the community vote on and improve AI-generated answers
 
-### Development & Deployment
-- **Git and GitHub**: Distributed version control system with collaborative workflows, branching strategies, and continuous integration
-- **RESTful APIs**: Industry-standard API design patterns for creating scalable and maintainable web services with proper HTTP methods and status codes
+## Free API Paths for Answering Questions
 
-### Development Tools & Environment
-- **Vite**: Next-generation frontend build tool with lightning-fast hot module replacement (HMR) and optimized production builds
-- **Nodemon**: Development utility that automatically restarts Node.js applications when file changes are detected
-- **Chrome DevTools**: Comprehensive debugging and performance analysis tools for frontend development and optimization
-- **NPM**: Package manager for JavaScript with dependency management, script automation, and version control
+The core idea is to use **zero-cost APIs** to power the AI answering engine. Here are the free paths integrated (or planned for integration):
 
-### Security & Authentication
-- **JWT (JSON Web Tokens)**: Secure token-based authentication system for stateless user sessions and API authorization
-- **bcrypt**: Password hashing library for secure user credential storage
-- **CORS**: Cross-Origin Resource Sharing configuration for secure API access
+### AI / LLM APIs (Free Tiers)
 
-### HTTP & API Communication
-- **Axios**: Promise-based HTTP client for making API requests with interceptors, request/response transformation, and error handling
-- **Express Middleware**: Custom middleware for request validation, error handling, and authentication
+| Provider | Free Limits | Best For |
+|---|---|---|
+| **Google Gemini API** | 5–15 RPM, 100–1,000 RPD, no credit card needed | General Q&A, reasoning, code help |
+| **Hugging Face Inference API** | Free tier for 1,000+ open-source models | NLP, text generation, Q&A models (BERT, RoBERTa, etc.) |
+| **Groq Cloud** | Up to 1,000 req/day for Llama models | Fast inference, coding questions |
+| **OpenRouter** | Free models available (Llama, Mistral, etc.) | Fallback AI routing |
+| **Ollama (Local)** | Unlimited (runs locally) | Offline/private AI answering |
 
-## ✨ Features (Capstone Project Implementation)
+### Knowledge & Search APIs (Free)
 
-### Core Functionality
-- **User Authentication**: Secure registration and login system with JWT token management
-- **Question Management**: Create, edit, delete, and categorize questions with rich text support
-- **Answer System**: Comprehensive answering functionality with voting and best answer selection
-- **User Profiles**: Personalized user dashboards with activity tracking and reputation systems
-- **Search & Filter**: Advanced search capabilities with category filtering and sorting options
-- **Real-time Updates**: Live notifications and updates using modern web technologies
+| Provider | What It Gives You |
+|---|---|
+| **Wikipedia API** | Factual answers, definitions, summaries |
+| **DuckDuckGo Instant Answer API** | Quick answers, zero tracking, no API key needed |
+| **Wolfram Alpha Short Answers API** | Math, science, unit conversions (free AppID) |
+| **Stack Exchange API** | Programming Q&A from Stack Overflow (free, 300 req/day) |
+| **Dictionary API (dictionaryapi.dev)** | Word definitions, synonyms — completely free, no key |
 
-### Technical Features
-- **Responsive Design**: Mobile-first approach ensuring optimal experience across all devices
-- **State Management**: Centralized application state with Redux for consistent data flow
-- **API Integration**: RESTful API architecture with proper error handling and validation
-- **Database Operations**: CRUD operations with MongoDB and Mongoose ODM
-- **Security Implementation**: Protected routes, input validation, and secure data handling
-- **Performance Optimization**: Code splitting, lazy loading, and optimized bundle sizes
+### Real-Time News & Events APIs (Free Tiers)
 
-### Development Practices
-- **Component Architecture**: Reusable React components with proper prop management
-- **Error Handling**: Comprehensive error boundaries and user-friendly error messages
-- **Code Quality**: ESLint configuration and consistent coding standards
-- **Testing Ready**: Structure prepared for unit and integration testing implementation
-- **Documentation**: Comprehensive code documentation and API endpoint documentation
+These power the **auto-update** feature so the platform stays current:
 
-## 📦 Package Management
-Utilizes NPM (Node Package Manager) for efficient dependency management, script automation, and project configuration in the Ask Me Anything repository.
+| Provider | Free Tier | Use Case |
+|---|---|---|
+| **NewsAPI.org** | 100 req/day, 150k+ sources | Breaking news, trending topics |
+| **The News API** | Free tier available | Top stories, real-time feeds |
+| **GNews.io** | 100 req/day, 10-day trial for premium | Global news in 41 languages |
+| **Mediastack** | Free plan, minute-by-minute updates | Live news data feeds |
+| **World News API** | Free tier, 86 languages, 210+ countries | Semantic news search |
+| **The Guardian Open Platform** | Free, no limit for non-commercial | Full article content |
+| **Hacker News API** | Completely free, no key needed | Tech/startup news |
+| **RSS Feeds** | Free, unlimited | Custom source aggregation |
 
-## 🎯 Learning Objectives
-This project demonstrates proficiency in:
-- Full-stack JavaScript development
-- Modern React patterns and state management
-- RESTful API design and implementation
-- Database design and NoSQL operations
-- Authentication and security best practices
-- Responsive web design principles
-- Version control and collaborative development
+### Auto-Update Pipeline
 
-## 🛠️ Installation
+The platform uses a scheduled job (cron) to:
+1. Fetch latest news from free news APIs every few hours
+2. Identify trending topics and events
+3. Feed event summaries into the AI model for context
+4. Update cached answers that reference outdated information
+5. Tag questions/answers with "last verified" timestamps
+
+## Tech Stack
+
+### Frontend
+- **React 18** with hooks and functional components
+- **Redux Toolkit** for state management
+- **Tailwind CSS** for responsive UI
+- **Vite** for fast dev server and builds
+- **Axios** for API communication
+- **React Hook Form** for form validation
+- **React Hot Toast** for notifications
+
+### Backend
+- **Node.js + Express.js** REST API
+- **MongoDB + Mongoose** for data persistence
+- **JWT + bcrypt** for authentication
+- **Helmet** for security headers
+- **express-rate-limit** for rate limiting
+- **express-validator** for input validation
+
+### AI Integration (Planned / In Progress)
+- **Google Gemini API** (free tier) for primary AI answering
+- **Hugging Face Transformers** for open-source model fallback
+- **Node-cron** for scheduled news fetching and answer updates
+
+## Features
+
+### Implemented
+- User registration and login with JWT authentication
+- Ask questions with title, content, category, and tags
+- Browse and search questions with category filtering
+- View question details with all answers
+- Answer questions (backend API ready)
+- Vote on answers (backend API ready)
+- User profiles with activity tracking
+- Protected routes for authenticated actions
+- Responsive design across all devices
+- Centralized error handling and input validation
+- Rate limiting and security middleware
+
+### In Progress
+- AI-generated answer suggestions using free LLM APIs
+- Real-time news feed integration for auto-updating answers
+- Answer submission form on question detail page
+- Upvote/downvote buttons on answer cards
+- Edit and delete UI for questions and answers
+
+### Planned
+- Multi-model AI routing (Gemini → Hugging Face → Groq fallback chain)
+- Scheduled cron jobs to fetch news and update knowledge base
+- "Last verified" timestamps on AI-generated answers
+- Wikipedia/Wolfram Alpha enrichment for factual questions
+- DuckDuckGo Instant Answer integration for quick lookups
+- Markdown support for questions and answers
+- User reputation system based on community voting
+
+## Installation
 
 ### Prerequisites
 - Node.js (v16 or higher)
 - MongoDB (v4.4 or higher)
 - Git
-- NPM or Yarn
 
-### Backend Setup
+### Setup
+
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/Ask_Me_Anything.git
+git clone https://github.com/Basant1Saini/Ask_Me_Anything.git
 cd Ask_Me_Anything
 
-# Install backend dependencies
-cd backend
-npm install
+# Install all dependencies (backend + frontend)
+npm run install-all
 
-# Create environment variables
-cp .env.example .env
-# Edit .env with your MongoDB URI and JWT secret
+# Set up environment variables
+cp backend/.env.example backend/.env
+# Edit backend/.env with your values:
+#   MONGODB_URI=mongodb://localhost:27017/ask_me_anything
+#   JWT_SECRET=your_secret_key
+#   GEMINI_API_KEY=your_free_gemini_key  (get from https://aistudio.google.com/apikey)
+#   NEWS_API_KEY=your_newsapi_key        (get from https://newsapi.org)
 
-# Start the backend server
+# Start both backend and frontend
 npm run dev
 ```
 
-### Frontend Setup
-```bash
-# Install frontend dependencies
-cd frontend
-npm install
+Backend runs on `http://localhost:5000`, frontend on `http://localhost:3000`.
 
-# Start the development server
-npm run dev
-```
+## Usage
 
-## 🚀 Usage
+1. Open `http://localhost:3000` in your browser
+2. Register a new account or login
+3. Ask any question — the AI engine will suggest answers using free APIs
+4. Browse questions and contribute your own answers
+5. Vote on answers to surface the best ones
+6. The platform auto-updates answers as new real-world events occur
 
-1. **Start the Backend**: Navigate to the backend directory and run `npm run dev`
-2. **Start the Frontend**: Navigate to the frontend directory and run `npm run dev`
-3. **Access the Application**: Open your browser and go to `http://localhost:3000`
-4. **Register/Login**: Create an account or login to start asking questions
-5. **Explore Features**: Ask questions, provide answers, and engage with the community
-
-## 📚 API Endpoints
+## API Endpoints
 
 ### Authentication
-- `POST /api/auth/register` - User registration
-- `POST /api/auth/login` - User login
-- `GET /api/auth/profile` - Get user profile
+- `POST /api/auth/register` — Register new user
+- `POST /api/auth/login` — Login and get JWT token
+- `GET /api/auth/profile` — Get authenticated user profile
 
 ### Questions
-- `GET /api/questions` - Get all questions
-- `POST /api/questions` - Create a new question
-- `GET /api/questions/:id` - Get specific question
-- `PUT /api/questions/:id` - Update question
-- `DELETE /api/questions/:id` - Delete question
+- `GET /api/questions` — List questions (supports `?search=`, `?category=`, `?sort=`, `?page=`, `?limit=`)
+- `POST /api/questions` — Create question (auth required)
+- `GET /api/questions/:id` — Get question with answers
+- `PUT /api/questions/:id` — Update own question (auth required)
+- `DELETE /api/questions/:id` — Delete own question (auth required)
 
 ### Answers
-- `POST /api/questions/:id/answers` - Add answer to question
-- `PUT /api/answers/:id` - Update answer
-- `DELETE /api/answers/:id` - Delete answer
-- `POST /api/answers/:id/vote` - Vote on answer
+- `POST /api/questions/:questionId/answers` — Add answer to question (auth required)
+- `PUT /api/answers/:id` — Update own answer (auth required)
+- `DELETE /api/answers/:id` — Delete own answer (auth required)
+- `POST /api/answers/:id/vote` — Upvote or downvote an answer (auth required)
 
 ### Users
-- `GET /api/users/:id` - Get user profile
-- `PUT /api/users/:id` - Update user profile
+- `GET /api/users/:id` — Get public user profile
+- `PUT /api/users/:id` — Update own profile (auth required)
 
-## 📁 Project Structure
+### AI (Planned)
+- `POST /api/ai/ask` — Get AI-generated answer for a question
+- `GET /api/ai/news-feed` — Get latest news relevant to platform topics
+- `POST /api/ai/refresh` — Trigger answer refresh based on new events
+
+## Project Structure
 
 ```
 Ask_Me_Anything/
 ├── backend/
-│   ├── controllers/
-│   ├── models/
-│   ├── routes/
-│   ├── middleware/
 │   ├── config/
+│   │   └── database.js          # MongoDB connection
+│   ├── controllers/
+│   │   ├── authController.js     # Register, login, profile
+│   │   ├── questionController.js # CRUD for questions
+│   │   ├── answerController.js   # CRUD + voting for answers
+│   │   └── userController.js     # User profile management
+│   ├── middleware/
+│   │   ├── auth.js               # JWT verification
+│   │   └── errorHandler.js       # Centralized error handling
+│   ├── models/
+│   │   ├── User.js               # User schema with password hashing
+│   │   ├── Question.js           # Question schema with votes & tags
+│   │   └── Answer.js             # Answer schema with voting
+│   ├── routes/
+│   │   ├── auth.js               # Auth routes with validation
+│   │   ├── questions.js          # Question + nested answer routes
+│   │   ├── answers.js            # Answer update/delete/vote routes
+│   │   └── users.js              # User profile routes
 │   ├── utils/
-│   └── server.js
+│   │   └── helpers.js
+│   ├── .env.example
+│   ├── package.json
+│   └── server.js                 # Express app entry point
 ├── frontend/
 │   ├── src/
 │   │   ├── components/
+│   │   │   ├── Navbar.jsx        # Auth-aware navigation
+│   │   │   ├── Footer.jsx
+│   │   │   └── ProtectedRoute.jsx
 │   │   ├── pages/
+│   │   │   ├── Home.jsx          # Landing page
+│   │   │   ├── Questions.jsx     # Browse + search questions
+│   │   │   ├── QuestionDetail.jsx# View question + answers
+│   │   │   ├── AskQuestion.jsx   # Create question form
+│   │   │   ├── Login.jsx
+│   │   │   ├── Register.jsx
+│   │   │   ├── Profile.jsx       # User dashboard
+│   │   │   └── NotFound.jsx
 │   │   ├── redux/
-│   │   ├── utils/
-│   │   └── App.jsx
-│   ├── public/
+│   │   │   ├── store.js
+│   │   │   └── slices/
+│   │   │       ├── authSlice.js
+│   │   │       ├── questionSlice.js
+│   │   │       └── answerSlice.js
+│   │   ├── services/
+│   │   │   ├── authService.js
+│   │   │   ├── questionService.js
+│   │   │   └── answerService.js
+│   │   ├── App.jsx
+│   │   ├── main.jsx
+│   │   └── index.css
+│   ├── index.html
+│   ├── tailwind.config.js
+│   ├── vite.config.js
 │   └── package.json
 ├── docs/
+│   └── API.md
 ├── .gitignore
 ├── package.json
+├── CONTRIBUTING.md
+├── LICENSE
 └── README.md
 ```
 
-## 🤝 Contributing
+## Roadmap
+
+- [x] Backend REST API with full CRUD
+- [x] JWT authentication system
+- [x] React frontend with Redux state management
+- [x] Question browsing, searching, and filtering
+- [x] Answer and voting system (backend)
+- [ ] AI answer generation via Google Gemini free tier
+- [ ] Fallback to Hugging Face / Groq when Gemini quota is exhausted
+- [ ] News API integration for real-time event awareness
+- [ ] Cron-based auto-update pipeline for stale answers
+- [ ] Wikipedia + Wolfram Alpha enrichment layer
+- [ ] Answer submission and voting UI on frontend
+- [ ] Edit/delete UI for questions and answers
+- [ ] Markdown rendering for rich content
+- [ ] User reputation scoring
+- [ ] Docker setup for easy deployment
+
+## Contributing
 
 1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
+2. Create a feature branch (`git checkout -b feature/your-feature`)
+3. Commit your changes (`git commit -m 'Add your feature'`)
+4. Push to the branch (`git push origin feature/your-feature`)
 5. Open a Pull Request
 
-### Development Guidelines
-- Follow the existing code style and conventions
-- Write meaningful commit messages
-- Add comments for complex logic
-- Test your changes thoroughly
-- Update documentation as needed
+See [CONTRIBUTING.md](CONTRIBUTING.md) for detailed guidelines.
 
-## 📝 License
+## License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+This project is licensed under the MIT License — see [LICENSE](LICENSE) for details.
 
-## 📞 Contact
+## Contact
 
-- **Project Link**: [https://github.com/yourusername/Ask_Me_Anything](https://github.com/yourusername/Ask_Me_Anything)
-- **Demo**: [Live Demo Link](https://your-demo-link.com)
-
-## 🙏 Acknowledgments
-
-- Thanks to all contributors who helped build this project
-- Inspired by popular Q&A platforms like Stack Overflow
-- Built as part of Full Stack Development Course
+- **Author**: Basant Saini
+- **GitHub**: [github.com/Basant1Saini](https://github.com/Basant1Saini)
+- **Project**: [github.com/Basant1Saini/Ask_Me_Anything](https://github.com/Basant1Saini/Ask_Me_Anything)
 
 ---
 
-**Made with ❤️ by [Your Name]**
+**Made with determination by Basant Saini**
